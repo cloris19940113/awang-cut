@@ -1,0 +1,257 @@
+{
+  "FX03": {
+    "name": "重点文字揭示与强调",
+    "presentation": "短重点字随口播揭示，以黄底或深底建立主次；数字、结论与收尾是同一效果的文案变体。",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX05": {
+    "name": "纸张横向擦入＋标题揭示",
+    "presentation": "全局总纲或大章节切换",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX06": {
+    "name": "长胶片移动、选框、收拢为短片",
+    "presentation": "表达长素材提取重点",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX07": {
+    "name": "流程图解与节点接力",
+    "presentation": "步骤随讲解接力，连接文稿与画面，最后将任务汇合到AI；连线、选中、退出和汇合是同一流程动画的组成动作。",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX13": {
+    "name": "资料知识板＋同步人物小窗",
+    "presentation": "真实截图或知识板成为主画面，人物以同步圆角小窗讲解。预览专门展示资料与人物布局，不再复用数字强调片段。",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX14": {
+    "name": "双分支出现、选中项高亮",
+    "presentation": "上传解说稿 / AI写稿二选一",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX15": {
+    "name": "提示词输入遮罩/文字逐渐显示",
+    "presentation": "展示输入要求的过程",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX16": {
+    "name": "逐项勾选、当前设置确认、开始按钮出现",
+    "presentation": "检查多项设置后进入下一步",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX17": {
+    "name": "等待说明→完成→结果窗口",
+    "presentation": "表达处理阶段与产出",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX19": {
+    "name": "关键语义轻提示音",
+    "presentation": "辅助章节、选中与重点落点",
+    "runtime_status": "available",
+    "style_status": "历史成片保留，不自动成为全局必用",
+    "variants": {}
+  },
+  "FX20": {
+    "name": "对象替换与接力",
+    "presentation": "对象替换与接力",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX21": {
+    "name": "思考气泡逐字显示",
+    "presentation": "思考气泡逐字显示",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX22": {
+    "name": "数字与填充条联动",
+    "presentation": "数字与填充条联动",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX23": {
+    "name": "仪表盘指针联动",
+    "presentation": "仪表盘指针联动",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX24": {
+    "name": "波形剪切与片段拼接",
+    "presentation": "波形剪切与片段拼接",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX25": {
+    "name": "倾斜截图与图钉",
+    "presentation": "倾斜截图与图钉",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX26": {
+    "name": "资料与真人左右交接",
+    "presentation": "资料与真人左右交接",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX27": {
+    "name": "人物抠像描边与出框",
+    "presentation": "人物抠像描边与出框",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX28": {
+    "name": "人物身后大字",
+    "presentation": "人物身后大字",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX29": {
+    "name": "表情贴片与情境字",
+    "presentation": "表情贴片与情境字",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX30": {
+    "name": "主辅双语字幕",
+    "presentation": "主辅双语字幕",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX31": {
+    "name": "思考泡泡形状切镜",
+    "presentation": "思考泡泡形状切镜",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX32": {
+    "name": "工具卡同屏与职责展开",
+    "presentation": "工具逐个入场形成全景，随后高亮当前工具并展开职责",
+    "runtime_status": "available",
+    "style_status": "本期样片获认可",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX33": {
+    "name": "原创卡通角色场景",
+    "presentation": "原创卡通角色场景",
+    "runtime_status": "available",
+    "style_status": "新小样待用户风格评审，技术可用不等于默认采用",
+    "variants": {
+      "white-minimal-v1": "available",
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX34": {
+    "name": "录屏局部放大后归位",
+    "presentation": "保留整屏录制底图，从原画面的局部放大关键信息，短停后沿原方向缩回。",
+    "runtime_status": "available",
+    "style_status": "蓝白科技实剪样片已获用户认可",
+    "variants": {
+      "blue-tech-v1": "available"
+    }
+  },
+  "FX35": {
+    "name": "蓝白报道卡与证据递进",
+    "presentation": "媒体来源卡切换，同一卡内随口播依次揭示数据、结果与适用范围。",
+    "runtime_status": "available",
+    "style_status": "蓝白科技实剪样片已获用户认可",
+    "variants": {
+      "blue-tech-v1": "available"
+    }
+  }
+}

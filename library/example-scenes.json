@@ -1,0 +1,85 @@
+[
+  {
+    "kind": "时间累积",
+    "start": 1.9,
+    "end": 4.74,
+    "labels": {
+      "prefix": "卡了",
+      "time": "两周",
+      "days": 14
+    }
+  },
+  {
+    "kind": "比例反问",
+    "start": 6.9,
+    "end": 9.91,
+    "labels": {
+      "percent": "100%"
+    }
+  },
+  {
+    "kind": "验收矛盾",
+    "start": 10.3,
+    "end": 15.74,
+    "labels": {
+      "title": "系统验收单",
+      "result": "有误",
+      "decision": "PASS"
+    }
+  },
+  {
+    "kind": "多轨剪辑",
+    "start": 17.1,
+    "end": 21.76,
+    "labels": {
+      "heading": "一步步讲清楚",
+      "tracks": [
+        "内容",
+        "字幕",
+        "动效"
+      ],
+      "outcome": "剪得很好"
+    }
+  },
+  {
+    "kind": "规则合并",
+    "start": 23.3,
+    "end": 27,
+    "labels": {
+      "parts": [
+        "规则",
+        "规则",
+        "规则"
+      ],
+      "summary": "一句话调用"
+    }
+  },
+  {
+    "kind": "工具分工",
+    "start": 29.18,
+    "end": 35.16,
+    "labels": {
+      "tools": [
+        [
+          "GPT",
+          "6.3",
+          "分析问题"
+        ],
+        [
+          "Codex",
+          "6.2",
+          "调整工程结构"
+        ]
+      ]
+    }
+  },
+  {
+    "kind": "额度耗尽",
+    "start": 39.1,
+    "end": 43.78,
+    "labels": {
+      "resource": "Token",
+      "recovery": "快 快 恢 复"
+    }
+  }
+]

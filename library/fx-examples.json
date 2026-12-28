@@ -1,0 +1,207 @@
+[
+  {
+    "kind": "FX03",
+    "labels": {
+      "text": "重点来了"
+    }
+  },
+  {
+    "kind": "FX05",
+    "labels": {
+      "text": "第二章",
+      "detail": "自动剪辑"
+    }
+  },
+  {
+    "kind": "FX06",
+    "labels": {
+      "text": "提取精彩片段"
+    }
+  },
+  {
+    "kind": "FX07",
+    "labels": {
+      "text": "分步执行",
+      "items": [
+        "分析",
+        "编排",
+        "检查"
+      ],
+      "result": "交付"
+    }
+  },
+  {
+    "kind": "FX13",
+    "labels": {
+      "text": "资料讲解",
+      "image": "panel.png",
+      "presenter": "person.png"
+    }
+  },
+  {
+    "kind": "FX14",
+    "labels": {
+      "text": "选择处理方式",
+      "items": [
+        "手动",
+        "自动"
+      ],
+      "selected": 1
+    }
+  },
+  {
+    "kind": "FX15",
+    "labels": {
+      "text": "生成三种方案"
+    }
+  },
+  {
+    "kind": "FX16",
+    "labels": {
+      "text": "核对设置",
+      "items": [
+        "字幕",
+        "动效",
+        "音量"
+      ]
+    }
+  },
+  {
+    "kind": "FX17",
+    "labels": {
+      "text": "正在处理"
+    }
+  },
+  {
+    "kind": "FX19",
+    "labels": {}
+  },
+  {
+    "kind": "FX20",
+    "labels": {
+      "text": "工具接力",
+      "items": [
+        "工具 A",
+        "工具 B"
+      ]
+    }
+  },
+  {
+    "kind": "FX21",
+    "labels": {
+      "text": "哪里出了问题？"
+    }
+  },
+  {
+    "kind": "FX22",
+    "labels": {
+      "text": "完成进度",
+      "value": 72
+    }
+  },
+  {
+    "kind": "FX23",
+    "labels": {
+      "text": "使用率",
+      "value": 65
+    }
+  },
+  {
+    "kind": "FX24",
+    "labels": {
+      "text": "选取音频片段"
+    }
+  },
+  {
+    "kind": "FX25",
+    "labels": {
+      "text": "参考资料",
+      "image": "panel.png"
+    }
+  },
+  {
+    "kind": "FX26",
+    "labels": {
+      "text": "图文对照",
+      "image": "panel.png",
+      "presenter": "person.png"
+    }
+  },
+  {
+    "kind": "FX27",
+    "labels": {
+      "text": "人物出框",
+      "cutout": "person.png"
+    }
+  },
+  {
+    "kind": "FX28",
+    "labels": {
+      "text": "突破",
+      "cutout": "person.png"
+    }
+  },
+  {
+    "kind": "FX29",
+    "labels": {
+      "text": "终于成功了"
+    }
+  },
+  {
+    "kind": "FX30",
+    "labels": {
+      "text": "独立图层",
+      "detail": "Editable layers"
+    }
+  },
+  {
+    "kind": "FX31",
+    "labels": {
+      "text": "转场",
+      "image": "panel.png"
+    }
+  },
+  {
+    "kind": "FX32",
+    "labels": {
+      "text": "明确分工",
+      "items": [
+        "分析工具",
+        "执行工具"
+      ],
+      "detail": "分析问题",
+      "selected": 0
+    }
+  },
+  {
+    "kind": "FX33",
+    "labels": {
+      "text": "想到了！",
+      "detail": "换个角度"
+    }
+  },
+  {
+    "kind": "FX34",
+    "labels": {
+      "text": "局部放大",
+      "roi": [
+        0.1,
+        0.2,
+        0.55,
+        0.4
+      ],
+      "image": "panel.png"
+    }
+  },
+  {
+    "kind": "FX35",
+    "labels": {
+      "text": "来源对照",
+      "items": [
+        "公告一",
+        "公告二"
+      ],
+      "detail": "示例资料"
+    }
+  }
+]

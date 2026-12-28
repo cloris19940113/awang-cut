@@ -1,0 +1,124 @@
+{
+  "blue-tech-v1": {
+    "palette": {
+      "background": "#F3F7FE",
+      "ink": "#12223C",
+      "accent": "#1765E8",
+      "paper": "#FFFFFF",
+      "accent_tint": "#EAF2FF",
+      "edge": "#ABC9F9",
+      "muted": "#566B87"
+    },
+    "name": "蓝白科技",
+    "design_status": "user_approved",
+    "typography": {
+      "caption": {
+        "family": "PingFang SC",
+        "weight": "Regular",
+        "reference_px": 37,
+        "color": "#12223C"
+      },
+      "title": {
+        "family": "PingFang SC",
+        "weight": "Semibold",
+        "horizontal_scale": 1,
+        "shear": 0
+      },
+      "secondary": {
+        "color": "#566B87"
+      }
+    },
+    "containers": {
+      "document": {
+        "fill": "#FFFFFF",
+        "radius_px": 18,
+        "border_color": "#ABC9F9",
+        "border_width_px": 2
+      },
+      "presenter": {
+        "source": "同步真人视频",
+        "border_color": "#ABC9F9"
+      }
+    }
+  },
+  "white-minimal-v1": {
+    "palette": {
+      "background": "#F1EEF5",
+      "ink": "#282638",
+      "accent": "#B4D9D9",
+      "paper": "#FFFEFC"
+    },
+    "name": "白色简约",
+    "design_status": "user_approved",
+    "typography": {
+      "caption": {
+        "family": "PingFang SC",
+        "weight": "Regular",
+        "reference_px": 37,
+        "color": "#19191B"
+      },
+      "title": {
+        "family": "PingFang SC",
+        "weight": "Semibold",
+        "horizontal_scale": 0.77,
+        "shear": 0.17,
+        "reference_px": [
+          79,
+          104
+        ],
+        "note": "字形变换近似参考，原字体未识别"
+      },
+      "body": {
+        "family": "PingFang SC",
+        "weight": "Regular",
+        "reference_px": 35
+      },
+      "secondary": {
+        "color": "#918A9A",
+        "reference_px": [
+          21,
+          25
+        ]
+      }
+    },
+    "containers": {
+      "document": {
+        "fill": "#FFFEFC",
+        "radius_px": 4,
+        "border_color": "#AAA3B6",
+        "border_width_px": 2,
+        "shadow": {
+          "rgba": [
+            41,
+            35,
+            55,
+            65
+          ],
+          "offset_y_px": 7,
+          "gaussian_blur_px": 10
+        }
+      },
+      "presenter": {
+        "radius_px": 13,
+        "border": null,
+        "source": "同步真人视频"
+      }
+    }
+  },
+  "black-yellow-paper": {
+    "palette": {
+      "ink": "#171714",
+      "accent": "#F8D417",
+      "paper": "#FAF7EE"
+    },
+    "name": "黑黄纸张视觉样式",
+    "design_status": "user_approved",
+    "typography": {
+      "display": "思源黑体 Heavy"
+    },
+    "containers": {
+      "border": "深色硬边框",
+      "shadow": "偏移硬阴影"
+    }
+  }
+}

@@ -2,6 +2,10 @@
 name: awang-cut
 description: 使用 awang-cut 将口播原片、可选录屏和一句剪辑要求制作为可修改预览，按需导出实验性 Mac 剪映草稿。
 ---
+### 入口选择
+
+先按下面第 1、2 步理解并粗剪。9:16 单机位口播匹配 library/routes.json 或 library/effects.json 中任一场景时优先按 DUAL_LIBRARY.md 自动生成 job.json，执行 python3 scripts/produce.py job.json 新目录。按 FX.md 和 library/fx-examples.json 选择基础特效，复杂语义优先使用七种组合。FX19 单独放入 sounds。缺少素材时标明原因，禁止用假截图代替。保留无特效段。此入口直接输出原速预览、加速成片和独立草稿，跳过 story.py 和重复 finish.py。检查 report.json、抽帧及人工审阅后再按用户要求处理复制。失败先修原始切点、字幕或分镜，禁止降级为通用卡片来绕过检查。用户只要原速预览、横屏、多源录屏或需要独立原创效果时使用下方原分层流程。
+
 ### 收到原片后的执行顺序
 
 1. 从用户要求提取观众、核心问题、比例、要保留的原话、风格和是否导出草稿。记录缺失的原片或录屏，不猜产品画面。复用同一原片的已核对转写，缺少时运行 transcribe.py。

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+.venv/
+*.mp4
+*.mov
+*.MOV
+*.wav
+*.srt
+*.zip
+*.otf
+*.ttf
+outputs/
+work/

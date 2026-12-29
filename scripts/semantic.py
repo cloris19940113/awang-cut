@@ -43,6 +43,7 @@ def classify(text):
     if re.search('验收|检查结果',text) and re.search('有误|不对|错误',text) and re.search('仍然|还是|却',text) and re.search('PASS|通过',text,re.I) and not re.search('没通过|未通过|不通过',text):return 'troubleshooting'
     if re.search(r'无法[0-9]+%',text) and ('？' in text or '?' in text):return 'uncertainty'
     if re.search(NEG,text):return 'uncertainty'
+    if '验书的时候' in text and '不对' in text and not re.search('没通过|未通过|不通过',text):return 'troubleshooting'
     if re.search('耗尽|用完|不够用',text):return 'scalar'
     if re.search('两周|天时间|耗时',text):return 'time'
     if '一句话' in text and '规则' in text:return 'pipeline'
@@ -73,6 +74,11 @@ def classify(text):
 
 def options(text,h,root,tid):
     items=h.get('items',[])
+    if not items and not re.search(NEG,text):
+        steps=re.findall(r'超清画质|补分辨率|AI补帧|导入素材|识别字幕|去除背景|导出视频|移除背景|生成字幕|导入原片|导出透明视频',text)
+        steps=list(dict.fromkeys(steps))
+        if 2<=len(steps)<=4 and len(set(steps))==len(steps):
+            yield '分类拼图',dict(items=steps)
     if any(not isinstance(s,str) or not s or s not in text for s in items):raise ValueError('未在字幕中找到指定对象')
     if tid=='uncertainty':
         pct=re.search(r'无法(\d{1,3}%)',text)
@@ -88,7 +94,7 @@ def options(text,h,root,tid):
         a,unit,b=match.groups()
         if a!=b and max(float(a),float(b))>0:
             yield '同量对照',dict(items=[f'{float(v):g}'+unit for v in (a,b)],unit=unit,values=[float(a),float(b)])
-    if tid=='troubleshooting' and classify(text)=='troubleshooting' and re.search('验收|检查结果',text) and re.search('有误|不对|错误',text) and re.search('仍然|还是|却',text) and re.search('PASS|通过',text,re.I):
+    if tid=='troubleshooting' and classify(text)=='troubleshooting' and re.search('验收|检查结果|验书的时候',text) and re.search('有误|不对|错误',text) and re.search('仍然|还是|却',text) and re.search('PASS|通过',text,re.I):
         yield '验收矛盾',dict(title='验收单',result='有误',decision='PASS' if 'PASS' in text.upper() else '通过')
     if tid=='time':
         interval=re.search(r'(卡了|用了|花了|耗时|等了)(两周|一周|[1-9]天|1[0-4]天)',text)
@@ -178,8 +184,12 @@ def compile_plan(captions,hints=None,root=Path('.')):
                 if end_index in by_start or captions[end_index-1]['start']-captions[end_index-2]['end']>.65:break
                 if captions[end_index-1]['end']-captions[i-1]['start']>12:break
                 merged=''.join(''.join(c['text'].split()) for c in captions[i-1:end_index])
+                if (re.search('首先|先导入|超清画质|补分辨率',first) and
+                    re.search('最后|补帧|导出视频',merged) and re.search('导入|画质|分辨率',merged)):
+                    j=end_index;break
                 if ((re.search(r'(?:从|原来|之前|过去)\d+'+UNIT,first) and not PAIR.search(first) and PAIR.search(merged) and PAIR.search(merged).start()<len(first))
-                    or ('验收' in first and re.search('PASS|通过',merged,re.I))
+                    or (re.search('验收|验书的时候',first) and re.search('PASS|通过',merged,re.I))
+                    or ('无法' in first and re.search(r'无法[0-9]+%.*[?？]',merged))
                     or ('规则' in first and '一句话调用' in merged)
                     or (re.search(r'\d+\.\d+',first) and '分析' in merged and '调整' in merged)
                     or ('剪' in first and '视频' in first and '剪得很好' in merged)

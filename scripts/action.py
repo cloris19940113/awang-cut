@@ -21,6 +21,7 @@ def check_action(kind,p,evidence):
         if not all(re.search(x,evidence) for x in ('人际|关系','健身|健康','财务|理财','导购|购物')):raise ValueError('缺少分类依据')
 
 def family(kind):
+    if kind=='人物':return kind
     from fx import number
     from bridge63 import routes
     if kind in KINDS:return kind

@@ -1,3 +1,5 @@
+[V3 默认入口、14% 动效预算与回归](CONSISTENCY.md) · 新原片优先用 source 自动粗剪。下文的自由 hints 仅适用于显式 manual_hints 模式。
+
 # awang-cut
 
 [新版自动选效与审阅](SEMANTIC.md) · 默认省略 scenes，只需粗剪清单、原始转写和字体。已有分镜可继续显式传入。

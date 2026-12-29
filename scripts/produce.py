@@ -13,8 +13,18 @@ from finish import SPEED,GAIN_DB
 def prepare(job,out):
     cfg=read(job)
     def path(key):return (job.parent/cfg[key]).resolve(strict=True)
-    plan=read(path('plan'))
+    if 'raw' not in cfg:
+        if 'plan' in cfg:raise ValueError('已有剪辑计划需要匹配的转写文件')
+        target=Path(str(out)+'.transcript.json')
+        command('transcribe',path('source'),path('model'),target)
+        cfg['raw']=str(target)
     raw=read(path('raw'))
+    generated='plan' not in cfg
+    if generated:
+        from consistent import rough
+        if 'scenes' in cfg:raise ValueError('锁定分镜需要对应的已核对时间轴')
+        plan=rough(raw,path('source'))
+    else:plan=read(path('plan'))
     errors=check(plan,raw)
     if errors:raise ValueError(errors)
     if plan.get('audio') or plan.get('presenter') or plan.get('fps',30)!=30:
@@ -22,12 +32,15 @@ def prepare(job,out):
     if plan.get('overlays') and not cfg.get('rebuild_overlays'):
         raise ValueError('已有图层，确认从分镜重建后设置 rebuild_overlays')
     clips=plan['clips']
-    sources={(path('plan').parent/c['source']).resolve() for c in clips}
+    sources={((job.parent if generated else path('plan').parent)/c['source']).resolve() for c in clips}
     if len(sources)!=1 or digest(next(iter(sources)))!=raw['source_sha256']:
         raise ValueError('原片与转写不匹配')
     src=next(iter(sources))
     if not raw['segments']:raise ValueError('转写为空')
-    if probe(src)['video']['width']*16!=probe(src)['video']['height']*9:
+    info=probe(src)
+    if info['rotation'] or info['hdr'] or info['vfr_suspected']:
+        raise ValueError('需先制作整段恒帧率 SDR 正向工作副本，再转写。保留原片，不裁掉首尾。')
+    if info['video']['width']*16!=probe(src)['video']['height']*9:
         raise ValueError('请使用横屏原流程，不自动裁切')
     font=path('font')
     latin=path('latin') if cfg.get('latin') else font
@@ -36,11 +49,22 @@ def prepare(job,out):
     from scene_rules import validate
     decision=None
     if 'scenes' not in cfg or cfg.get('auto_select'):
-        from semantic import compile_plan
-        decision=compile_plan(plan['captions'],cfg.get('hints'),job.parent)
+        from consistent import build
+        if cfg.get('manual_hints') is True:
+            from semantic import compile_plan
+            decision=compile_plan(plan['captions'],cfg.get('hints'),job.parent)
+        else:decision=build(plan['captions'],cfg.get('hints'),job.parent,duration)
+        if not decision['scenes']:
+            with Path(str(out)+'.review.json').open('x',encoding='utf8') as f:json.dump(decision,f,ensure_ascii=False)
+            raise ValueError('基础动效为空，停止自动交付，请核对时轴及证据')
         cfg['scenes']=decision['scenes']
     if cfg['scenes'] or decision is None:validate(cfg,plan['captions'],duration)
     out.mkdir()
+    if generated:write(out/'rough-plan.json',plan)
+    write(out/'execution.json',dict(version=(Path(__file__).resolve().parents[1]/'VERSION').read_text().strip(),
+        source=raw['source_sha256'],raw=digest(path('raw')),job=digest(job),font=digest(font),
+        engine={p.name:digest(p) for p in Path(__file__).parent.glob('*.py')},
+        cut='automatic' if generated else 'supplied',motion=('bounded' if 'budget' in decision else 'manual') if decision else 'locked'))
     if decision:write(out/"decisions.json",decision)
     write(out/"visual-plan.json",audit(cfg["scenes"]))
     pr=dict(source='base.mp4',font=str(font),layers={'subs':'sub.srt'},starts={},fullscreen=[],locked=['subs'],duration=duration)

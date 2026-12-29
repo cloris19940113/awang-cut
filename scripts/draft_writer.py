@@ -22,7 +22,7 @@ def read(path):
 
 def write(path, data):
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.parent.is_dir():path.parent.mkdir(parents=True)
     with path.open('x', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2, allow_nan=False)
         f.write('\n')
@@ -161,7 +161,8 @@ def build(plan_path, output, font, side_by_side=False):
         key=(item['sha256'],kind)
         if key in media_ids: return media_ids[key]
         source=Path(item['source']); token=item['sha256']; rel='media/'+token+source.suffix.lower()
-        dest=output/rel; dest.parent.mkdir(exist_ok=True)
+        dest=output/rel
+        if not dest.parent.is_dir():dest.parent.mkdir()
         if not dest.exists():
             if platform.system()=='Darwin':
                 subprocess.run(['/bin/cp','-cp',str(source),str(dest)],check=True)

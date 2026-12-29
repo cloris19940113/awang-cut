@@ -91,7 +91,19 @@ if __name__=='__main__':
     elif op=='check':print(select(True))
     elif op=='run':
         root=select()
-        sys.exit(subprocess.call([sys.executable,'-B',str(root/'scripts/produce.py'),*sys.argv[2:]]))
+        if root==ROOT:
+            doc=json.loads((ROOT/'stable.json').read_bytes())
+            files=doc['release']['files']
+            def check_run():
+                for name,h in files.items():
+                    if sha((ROOT/name).read_bytes())!=h:raise ValueError('内置文件已改变 '+name)
+        else:
+            doc=state()['active']
+            def check_run():checked(root,doc)
+        check_run()
+        code=subprocess.call([sys.executable,'-B',str(root/'scripts/produce.py'),*sys.argv[2:]])
+        check_run()
+        sys.exit(code)
     elif op!='status':raise ValueError(op)
     s=state()
     print('自动更新',s['mode'],'当前引擎',local(s))

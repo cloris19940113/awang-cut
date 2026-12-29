@@ -1,5 +1,6 @@
 """Check semantic scene choices before rendering anything."""
 import re
+from action import KINDS,check_action,audit
 from bridge63 import routes,styles,read
 fields={s['kind']:set(s['labels']) for s in read('example-scenes')}
 def validate(cfg,captions,duration):
@@ -10,7 +11,7 @@ def validate(cfg,captions,duration):
     for scene in cfg['scenes']:
         kind=scene['kind']
         from fx import number,validate as check_fx
-        if kind not in routes and number(kind)==19:
+        if kind not in KINDS and kind not in routes and number(kind)==19:
             raise ValueError('FX19 应放在 sounds 中')
         a,b=[round(scene[k]*30)/30 for k in ('start','end')]
         if not prev<=a<b<=duration+.001 or b-a<.7:raise ValueError('分镜时间异常')
@@ -20,6 +21,9 @@ def validate(cfg,captions,duration):
         evidence=''.join(c['text'] for c in captions if c['start']<b and c['end']>a)
         if not evidence:raise ValueError('缺少字幕依据')
         labels=scene['labels']
+        if kind in KINDS:
+            check_action(kind,labels,evidence)
+            continue
         if kind not in routes:
             n=number(kind)
             check_fx(n,labels)
@@ -44,3 +48,6 @@ def validate(cfg,captions,duration):
                 if not re.fullmatch(r'\d{1,3}%',value) or value not in evidence.replace(' ',''):raise ValueError('百分比缺少原话依据')
             elif key=='recovery' and value=='':continue
             else:short(value,dict(prefix=2,time=3,resource=5,summary=8,recovery=10,decision=8,result=4).get(key,10))
+
+    flags=audit(cfg['scenes'])['flags']
+    if flags:raise ValueError(flags)

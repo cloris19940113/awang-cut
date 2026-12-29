@@ -20,7 +20,8 @@ if __name__=='__main__':
     cfg=json.loads(Path(sys.argv[1]).read_text())
     dst=Path(sys.argv[2])
     if dst.exists() or dst.suffix!='.mov':raise ValueError(dst)
-    seq=frames(**cfg)
+    import action
+    seq=action.frames(cfg) if cfg["kind"] in action.KINDS else frames(**cfg)
     first=next(seq)
     with subprocess.Popen(['ffmpeg','-v','error','-n','-f','rawvideo','-pix_fmt','rgba','-s','720x1280','-r','30','-i','-','-an','-c:v','prores_ks','-profile:v','4','-pix_fmt','yuva444p10le',str(dst)],stdin=subprocess.PIPE) as proc:
         proc.stdin.write(first.tobytes())

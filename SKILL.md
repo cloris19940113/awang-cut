@@ -2,9 +2,14 @@
 name: awang-cut
 description: 使用 awang-cut 将口播原片、可选录屏和一句剪辑要求制作为可修改预览，按需导出实验性 Mac 剪映草稿。
 ---
+
+### [首次授权更新、动作选效与剪映导入](UPDATES.md)
+
+首次运行说明自动更新可选，用户明确同意后才执行 enable。新项目优先用 scripts/update.py run。先按 SEMANTIC.md 识别信息作用与变化关系。避免换编号重复展示文字。交付必须直接给出实际生成的导入脚本和说明链接，说明主轨原片余量、草稿所在位置和实机验证状态。未生成时说明原因。
+
 ### 入口选择
 
-先按下面第 1、2 步理解并粗剪。9:16 单机位口播匹配 library/routes.json 或 library/effects.json 中任一场景时优先按 DUAL_LIBRARY.md 自动生成 job.json，执行 python3 scripts/produce.py job.json 新目录。按 FX.md 和 library/fx-examples.json 选择基础特效，复杂语义优先使用七种组合。FX19 单独放入 sounds。缺少素材时标明原因，禁止用假截图代替。保留无特效段。此入口直接输出原速预览、加速成片和独立草稿，跳过 story.py 和重复 finish.py。检查 report.json、抽帧及人工审阅后再按用户要求处理复制。失败先修原始切点、字幕或分镜，禁止降级为通用卡片来绕过检查。用户只要原速预览、横屏、多源录屏或需要独立原创效果时使用下方原分层流程。
+先按下面第 1、2 步理解并粗剪。9:16 单机位口播默认按 SEMANTIC.md 自动生成不含 scenes 的 job.json，先预检并补足缺失证据。需要锁定已认可分镜时才保留旧 scenes。随后，执行 python3 scripts/update.py run job.json 新目录。按 FX.md 和 library/fx-examples.json 选择基础特效，复杂语义优先使用七种组合。FX19 单独放入 sounds。缺少素材时标明原因，禁止用假截图代替。保留无特效段。此入口直接输出原速预览、加速成片和独立草稿，跳过 story.py 和重复 finish.py。按 SEMANTIC.md 完成逐对象播放审阅，检查 report.json 和抽帧后再按用户要求处理复制。失败先修原始切点、字幕或分镜，禁止降级为通用卡片来绕过检查。用户只要原速预览、横屏、多源录屏或需要独立原创效果时使用下方原分层流程。
 
 ### 收到原片后的执行顺序
 

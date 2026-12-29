@@ -1,0 +1,449 @@
+{
+  "TASKS": {
+    "opening": [
+      "cards",
+      "handoff"
+    ],
+    "benefit": [
+      "cards",
+      "puzzle",
+      "handoff"
+    ],
+    "conclusion": [
+      "emphasis",
+      "cards"
+    ],
+    "emotion": [
+      "emphasis"
+    ],
+    "chapter": [
+      "checklist",
+      "timeline"
+    ],
+    "definition": [
+      "cards",
+      "emphasis"
+    ],
+    "relationship": [
+      "handoff",
+      "orbit"
+    ],
+    "parallel": [
+      "puzzle",
+      "cards"
+    ],
+    "steps": [
+      "checklist",
+      "handoff"
+    ],
+    "interface": [
+      "focus"
+    ],
+    "prompt": [
+      "reveal"
+    ],
+    "handoff": [
+      "handoff"
+    ],
+    "branch": [
+      "branches"
+    ],
+    "processing": [
+      "checklist"
+    ],
+    "error": [
+      "branches",
+      "emphasis"
+    ],
+    "comparison": [
+      "compare"
+    ],
+    "evidence": [
+      "focus",
+      "cards"
+    ],
+    "numeric": [
+      "bars"
+    ],
+    "trend": [
+      "chart"
+    ],
+    "timeline": [
+      "timeline",
+      "arc"
+    ],
+    "editing": [
+      "film"
+    ],
+    "works": [
+      "puzzle"
+    ],
+    "person": [
+      "emphasis"
+    ],
+    "summary": [
+      "puzzle",
+      "cards"
+    ],
+    "reading": [
+      "stable"
+    ]
+  },
+  "DEFINITIONS": {
+    "cards": [
+      "FX13",
+      [
+        "AS-001",
+        "AS-002"
+      ]
+    ],
+    "emphasis": [
+      "FX03",
+      [
+        "AS-002"
+      ]
+    ],
+    "handoff": [
+      "FX20",
+      [
+        "AS-001",
+        "AS-002"
+      ]
+    ],
+    "checklist": [
+      "FX16",
+      [
+        "AS-004"
+      ]
+    ],
+    "puzzle": [
+      "FX25",
+      [
+        "AS-005"
+      ]
+    ],
+    "focus": [
+      "FX34",
+      [
+        "AS-001",
+        "AS-003"
+      ]
+    ],
+    "reveal": [
+      "FX15",
+      [
+        "AS-002"
+      ]
+    ],
+    "branches": [
+      "FX14",
+      [
+        "AS-002"
+      ]
+    ],
+    "compare": [
+      "FX13",
+      [
+        "AS-001",
+        "AS-005"
+      ]
+    ],
+    "bars": [
+      "FX22",
+      [
+        "AS-002"
+      ]
+    ],
+    "timeline": [
+      "FX07",
+      [
+        "AS-004"
+      ]
+    ],
+    "stable": [
+      "FX13",
+      [
+        "AS-001"
+      ]
+    ]
+  },
+  "CANDIDATES": {
+    "sound": {
+      "cue": [
+        "audio"
+      ]
+    },
+    "time": {
+      "clock": [
+        "clock"
+      ],
+      "label": [
+        "container",
+        "text"
+      ],
+      "duration": [
+        "number"
+      ],
+      "timeline": [
+        "module"
+      ]
+    },
+    "keyword": {
+      "label": [
+        "text"
+      ],
+      "pill": [
+        "container"
+      ],
+      "quote": [
+        "container"
+      ]
+    },
+    "quantity": {
+      "counter": [
+        "number"
+      ],
+      "bars": [
+        "module"
+      ]
+    },
+    "task": {
+      "strip": [
+        "container"
+      ],
+      "bubble": [
+        "qa"
+      ],
+      "label": [
+        "text"
+      ]
+    },
+    "result": {
+      "card": [
+        "container"
+      ],
+      "list": [
+        "module"
+      ],
+      "media": [
+        "media"
+      ]
+    },
+    "state": {
+      "badge": [
+        "container",
+        "icon",
+        "text"
+      ],
+      "panel": [
+        "status"
+      ],
+      "strike": [
+        "annotation"
+      ]
+    },
+    "relationship": {
+      "line": [
+        "connection"
+      ],
+      "branch": [
+        "module"
+      ],
+      "handoff": [
+        "module"
+      ]
+    },
+    "steps": {
+      "sequence": [
+        "module"
+      ]
+    },
+    "comparison": {
+      "columns": [
+        "module"
+      ],
+      "bars": [
+        "module"
+      ]
+    },
+    "evidence": {
+      "media": [
+        "media"
+      ],
+      "annotation": [
+        "annotation"
+      ]
+    },
+    "person": {
+      "label": [
+        "container",
+        "text"
+      ]
+    },
+    "work": {
+      "media": [
+        "media"
+      ]
+    }
+  },
+  "MODULE_VARIANTS": {
+    "timeline": [
+      "timeline"
+    ],
+    "bars": [
+      "bars"
+    ],
+    "list": [
+      "cards",
+      "checklist"
+    ],
+    "branch": [
+      "branches"
+    ],
+    "handoff": [
+      "handoff"
+    ],
+    "sequence": [
+      "checklist",
+      "timeline"
+    ],
+    "columns": [
+      "compare"
+    ]
+  },
+  "ACTIONS": [
+    "connect",
+    "count",
+    "draw",
+    "emphasize",
+    "enter",
+    "hide",
+    "highlight",
+    "play",
+    "replace",
+    "reveal",
+    "show",
+    "state"
+  ],
+  "COMPONENTS": {
+    "clock": [
+      "FX22",
+      [
+        "AS-002"
+      ]
+    ],
+    "text": [
+      "FX03",
+      [
+        "AS-002"
+      ]
+    ],
+    "container": [
+      "FX13",
+      [
+        "AS-001"
+      ]
+    ],
+    "media": [
+      "FX25",
+      [
+        "AS-001",
+        "AS-005"
+      ]
+    ],
+    "annotation": [
+      "FX34",
+      [
+        "AS-003"
+      ]
+    ],
+    "connection": [
+      "FX07",
+      [
+        "AS-004"
+      ]
+    ],
+    "number": [
+      "FX22",
+      [
+        "AS-002"
+      ]
+    ],
+    "qa": [
+      "FX13",
+      [
+        "AS-001",
+        "AS-002"
+      ]
+    ],
+    "status": [
+      "FX17",
+      [
+        "AS-004"
+      ]
+    ],
+    "icon": [
+      "FX03",
+      [
+        "AS-002"
+      ]
+    ],
+    "audio": [
+      "FX19",
+      []
+    ]
+  },
+  "DECISIONS": [
+    "颜色",
+    "字体",
+    "转场",
+    "画面特效",
+    "人物特效",
+    "字体进出动画",
+    "字体在前还是在后",
+    "字体放大缩小"
+  ],
+  "type_tasks": {
+    "opening": "opening",
+    "identity": "definition",
+    "positioning": "benefit",
+    "version": "timeline",
+    "access": "interface",
+    "specification": "definition",
+    "background": "reading",
+    "term": "definition",
+    "analogy": "relationship",
+    "hierarchy": "relationship",
+    "causality": "relationship",
+    "pipeline": "handoff",
+    "division": "relationship",
+    "condition": "branch",
+    "feedback": "processing",
+    "roadmap": "timeline",
+    "prerequisite": "steps",
+    "operation": "steps",
+    "control": "interface",
+    "configuration": "prompt",
+    "code": "reading",
+    "progress": "processing",
+    "troubleshooting": "error",
+    "deliverable": "editing",
+    "evidence": "evidence",
+    "quotation": "reading",
+    "method": "reading",
+    "comparison": "comparison",
+    "generated_result": "works",
+    "scalar": "numeric",
+    "time": "timeline",
+    "delta": "comparison",
+    "distribution": "trend",
+    "uncertainty": "reading",
+    "opinion": "emotion",
+    "conclusion": "conclusion",
+    "tradeoff": "comparison",
+    "recommendation": "branch",
+    "correction": "error",
+    "recap": "summary",
+    "resource": "reading"
+  }
+}

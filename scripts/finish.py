@@ -25,3 +25,5 @@ if __name__=='__main__':
     write(target,data)
     print(build(target,p.parent/name,Path(font)),flush=True)
     subprocess.run(['ffmpeg','-v','error','-n','-i',video,'-vf',f'settb=AVTB,setpts=PTS/{SPEED},fps={data["fps"]}','-af',f'atempo={SPEED},volume={GAIN_DB}dB,alimiter=limit=0.85:level=false:latency=true','-c:v','libx264','-preset','veryfast','-crf','16','-c:a','aac','-b:a','192k','-movflags','+faststart',str(p.parent/(name+'.mp4'))],check=True)
+    from jianying import guide
+    guide(p.parent/name,p.parent/(name+'-import'))

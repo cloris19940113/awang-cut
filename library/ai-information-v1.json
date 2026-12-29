@@ -1,0 +1,603 @@
+{
+  "version": 1,
+  "principle": "信息类型给出候选；段落作用、素材和观看任务决定最终呈现。候选不是固定模板。",
+  "forms": {
+    "person": {
+      "types": [
+        "presenter"
+      ],
+      "status": "supported",
+      "note": "真人主讲，使用scene.presenter；不强造图形"
+    },
+    "label": {
+      "types": [
+        "text",
+        "container"
+      ],
+      "status": "supported",
+      "note": "短标签；尺寸、层级由段落作用决定"
+    },
+    "time_label": {
+      "types": [
+        "text",
+        "container"
+      ],
+      "status": "supported",
+      "semantic_kind": "time",
+      "note": "时间语义须区分absolute/elapsed/phase"
+    },
+    "duration": {
+      "types": [
+        "number"
+      ],
+      "status": "supported",
+      "semantic_kind": "time",
+      "note": "保留时长单位，不画绝对时钟"
+    },
+    "quantity": {
+      "types": [
+        "number"
+      ],
+      "status": "supported",
+      "note": "数字、单位、范围和来源成组"
+    },
+    "clock": {
+      "types": [
+        "clock"
+      ],
+      "status": "supported",
+      "note": "绝对时间，使用同源钟面和数字"
+    },
+    "timeline": {
+      "types": [
+        "module"
+      ],
+      "mechanisms": [
+        "timeline"
+      ],
+      "status": "supported",
+      "note": "阶段序列，不冒充连续趋势图"
+    },
+    "steps": {
+      "types": [
+        "module"
+      ],
+      "mechanisms": [
+        "checklist",
+        "timeline"
+      ],
+      "status": "supported",
+      "note": "按实际操作推进"
+    },
+    "branches": {
+      "types": [
+        "module"
+      ],
+      "mechanisms": [
+        "branches"
+      ],
+      "status": "supported",
+      "note": "父项和分支先独立可读"
+    },
+    "connection": {
+      "types": [
+        "connection"
+      ],
+      "status": "supported",
+      "note": "两端须存在，视觉复查方向和对比度"
+    },
+    "handoff": {
+      "types": [
+        "module"
+      ],
+      "mechanisms": [
+        "handoff"
+      ],
+      "status": "supported",
+      "note": "同一对象身份在节点间可追踪"
+    },
+    "comparison": {
+      "types": [
+        "module"
+      ],
+      "mechanisms": [
+        "compare",
+        "bars"
+      ],
+      "status": "supported",
+      "note": "可比条件与维度明确；非同任务对比须标限定"
+    },
+    "bars": {
+      "types": [
+        "module"
+      ],
+      "mechanisms": [
+        "bars"
+      ],
+      "status": "supported",
+      "note": "需真实数值、口径和单位"
+    },
+    "status": {
+      "types": [
+        "status",
+        "text",
+        "container",
+        "icon"
+      ],
+      "status": "supported",
+      "note": "通过attach/semantic.related_to明确所属对象；完成有依据"
+    },
+    "media": {
+      "types": [
+        "media"
+      ],
+      "status": "supported",
+      "note": "真实资料/作品保原色；明确证明对象与关键区域"
+    },
+    "annotation": {
+      "types": [
+        "annotation"
+      ],
+      "status": "supported",
+      "note": "使用target锚定实际对象，放大后继续跟随"
+    },
+    "quote": {
+      "types": [
+        "text",
+        "container"
+      ],
+      "status": "supported",
+      "note": "真实引文与作者判断分开，保留来源范围"
+    },
+    "code": {
+      "types": [],
+      "status": "pending",
+      "note": "未实现代码排版；可用真实代码截图局部+标注替代并注明差异"
+    },
+    "trend": {
+      "types": [],
+      "status": "pending",
+      "note": "折线/区间/堆叠未适配；有数据才选可执行柱状或前后对比"
+    }
+  },
+  "types": [
+    {
+      "id": "opening",
+      "label": "开场问题、悬念",
+      "candidates": [
+        "person",
+        "label",
+        "media"
+      ],
+      "options": "真人、短问句、结果先露",
+      "judgement": "问题应能在交付范围内得到回应"
+    },
+    {
+      "id": "identity",
+      "label": "产品、公司、模型名称",
+      "candidates": [
+        "label",
+        "media"
+      ],
+      "options": "实际界面标题、贴近对象的小标签",
+      "judgement": "名称负责辨认，面积跟内容走"
+    },
+    {
+      "id": "positioning",
+      "label": "产品定位、适用场景",
+      "candidates": [
+        "label",
+        "handoff",
+        "media"
+      ],
+      "options": "典型任务、输入输出示例",
+      "judgement": "让观众看见它能完成的事情"
+    },
+    {
+      "id": "version",
+      "label": "发布、版本变化",
+      "candidates": [
+        "timeline",
+        "steps",
+        "comparison"
+      ],
+      "options": "时间轴、改动清单、新旧局部对照",
+      "judgement": "日期贴版本，变更在相同位置对齐"
+    },
+    {
+      "id": "access",
+      "label": "开放范围、入口",
+      "candidates": [
+        "label",
+        "media",
+        "annotation"
+      ],
+      "options": "真实入口、资格及套餐标签",
+      "judgement": "限定条件贴功能与入口"
+    },
+    {
+      "id": "specification",
+      "label": "功能、模式、规格",
+      "candidates": [
+        "label",
+        "media",
+        "quantity"
+      ],
+      "options": "操作示例、模式标签、规格表",
+      "judgement": "功能展示实际作用，规格保留单位"
+    },
+    {
+      "id": "background",
+      "label": "背景投入、试用范围",
+      "candidates": [
+        "time_label",
+        "label",
+        "quantity"
+      ],
+      "options": "时长或数量小标签、资料组说明",
+      "judgement": "附着于被限定的对象，可随叙事作用调整面积"
+    },
+    {
+      "id": "term",
+      "label": "术语、缩写",
+      "candidates": [
+        "label",
+        "quote",
+        "comparison"
+      ],
+      "options": "术语加白话、正反例",
+      "judgement": "首次解释时给足阅读时间"
+    },
+    {
+      "id": "analogy",
+      "label": "类比、抽象概念",
+      "candidates": [
+        "media",
+        "connection",
+        "label"
+      ],
+      "options": "熟悉事物、对应图",
+      "judgement": "显示对应点，保留类比边界"
+    },
+    {
+      "id": "hierarchy",
+      "label": "层级、组成",
+      "candidates": [
+        "branches",
+        "steps",
+        "connection"
+      ],
+      "options": "父子分组、部件聚合",
+      "judgement": "先建立整体，再补组成"
+    },
+    {
+      "id": "causality",
+      "label": "因果、依赖",
+      "candidates": [
+        "connection",
+        "handoff"
+      ],
+      "options": "有向连线、先后揭示",
+      "judgement": "两端明确，关系强度与证据一致"
+    },
+    {
+      "id": "pipeline",
+      "label": "输入、处理、输出",
+      "candidates": [
+        "handoff",
+        "connection",
+        "media"
+      ],
+      "options": "链接或文件接力、流程节点、实物结果",
+      "judgement": "保持对象身份可追踪"
+    },
+    {
+      "id": "division",
+      "label": "工具、人员分工",
+      "candidates": [
+        "branches",
+        "connection",
+        "label"
+      ],
+      "options": "角色标签、并行路径、交接",
+      "judgement": "执行者、任务、结果使用各自的层级"
+    },
+    {
+      "id": "condition",
+      "label": "条件、例外、分支",
+      "candidates": [
+        "branches",
+        "label",
+        "connection"
+      ],
+      "options": "条件标签、路线分支",
+      "judgement": "条件贴对应结果，当前路线可见"
+    },
+    {
+      "id": "feedback",
+      "label": "循环、反馈、跟进",
+      "candidates": [
+        "time_label",
+        "timeline",
+        "status"
+      ],
+      "options": "固定任务条、时间推进、同位更新",
+      "judgement": "需求跨句留位，强调发生变化的对象"
+    },
+    {
+      "id": "roadmap",
+      "label": "流程设想、路线图",
+      "candidates": [
+        "timeline",
+        "steps",
+        "label"
+      ],
+      "options": "示意图、阶段节点",
+      "judgement": "设想、计划与实测状态明确标注"
+    },
+    {
+      "id": "prerequisite",
+      "label": "前置条件",
+      "candidates": [
+        "steps",
+        "label"
+      ],
+      "options": "短清单、权限或版本标签",
+      "judgement": "在需要它的操作前给出"
+    },
+    {
+      "id": "operation",
+      "label": "操作顺序",
+      "candidates": [
+        "media",
+        "steps",
+        "annotation"
+      ],
+      "options": "同一录屏底板、当前步骤推进",
+      "judgement": "连续操作保留界面位置感"
+    },
+    {
+      "id": "control",
+      "label": "按钮、字段、菜单",
+      "candidates": [
+        "media",
+        "annotation"
+      ],
+      "options": "箭头、描框、放大归位",
+      "judgement": "标注锚定真实控件"
+    },
+    {
+      "id": "configuration",
+      "label": "提示词、参数、配置",
+      "candidates": [
+        "media",
+        "annotation",
+        "comparison"
+      ],
+      "options": "分段高亮、修改前后",
+      "judgement": "讲解聚焦决定结果的部分，复现保留必要全文"
+    },
+    {
+      "id": "code",
+      "label": "代码、命令、日志",
+      "candidates": [
+        "code",
+        "media",
+        "annotation"
+      ],
+      "options": "等宽文字、逐行高亮、运行结果",
+      "judgement": "修正断行及符号，保留可复现上下文"
+    },
+    {
+      "id": "progress",
+      "label": "等待、处理、完成",
+      "candidates": [
+        "status",
+        "steps",
+        "label"
+      ],
+      "options": "对象状态、阶段节点、真实进度",
+      "judgement": "百分比依据实际数据，完成状态有证据"
+    },
+    {
+      "id": "troubleshooting",
+      "label": "报错、失败、修复",
+      "candidates": [
+        "media",
+        "annotation",
+        "comparison"
+      ],
+      "options": "报错局部、定位、复测对照",
+      "judgement": "讲清错误、改动和结果三者的关联"
+    },
+    {
+      "id": "deliverable",
+      "label": "产物、导出、验收",
+      "candidates": [
+        "media",
+        "label",
+        "steps"
+      ],
+      "options": "产物特写、规格标签、验收清单",
+      "judgement": "展示操作完成后应该看到的结果"
+    },
+    {
+      "id": "evidence",
+      "label": "文档、截图、录屏证据",
+      "candidates": [
+        "media",
+        "annotation"
+      ],
+      "options": "真实素材、定向裁切、来源标签",
+      "judgement": "每份资料指明支持哪个主张和关键区域"
+    },
+    {
+      "id": "quotation",
+      "label": "引用、公告",
+      "candidates": [
+        "quote",
+        "media",
+        "label"
+      ],
+      "options": "短引语、原文局部、来源时间",
+      "judgement": "观众能辨明谁说的及适用范围"
+    },
+    {
+      "id": "method",
+      "label": "测试对象、样本、方法",
+      "candidates": [
+        "label",
+        "media",
+        "comparison"
+      ],
+      "options": "输入、版本、配置、轮次标签",
+      "judgement": "条件与结果关联，比较维度对齐"
+    },
+    {
+      "id": "comparison",
+      "label": "并列对比、前后修改",
+      "candidates": [
+        "comparison",
+        "media",
+        "bars"
+      ],
+      "options": "同尺度并排、同区域切换",
+      "judgement": "统一任务及可比字段，给足辨别时间"
+    },
+    {
+      "id": "generated_result",
+      "label": "实际生成结果",
+      "candidates": [
+        "media"
+      ],
+      "options": "原图、视频、声音或页面主导",
+      "judgement": "作品有足够尺寸和停留，让观众能自行判断"
+    },
+    {
+      "id": "scalar",
+      "label": "单值、数量、金额、额度",
+      "candidates": [
+        "quantity",
+        "label"
+      ],
+      "options": "数字标签、计数、大数字",
+      "judgement": "数值、单位、限定词成组，结论数值才扩大"
+    },
+    {
+      "id": "time",
+      "label": "时间点、耗时、时间跨度",
+      "candidates": [
+        "clock",
+        "duration",
+        "time_label",
+        "timeline"
+      ],
+      "options": "时钟、秒表、时间轴、时间标签",
+      "judgement": "区分绝对时间、经过时长和阶段"
+    },
+    {
+      "id": "delta",
+      "label": "变化量、比例、速度",
+      "candidates": [
+        "comparison",
+        "bars",
+        "quantity"
+      ],
+      "options": "对照条、增减标识、比例填充",
+      "judgement": "保留基线和口径，比例有分母或原文依据"
+    },
+    {
+      "id": "distribution",
+      "label": "趋势、排名、分布、构成",
+      "candidates": [
+        "trend",
+        "bars",
+        "comparison"
+      ],
+      "options": "折线、排序条、区间、堆叠",
+      "judgement": "按实际数据关系及已支持的渲染形式选择"
+    },
+    {
+      "id": "uncertainty",
+      "label": "偶发结果、不确定性",
+      "candidates": [
+        "label",
+        "media"
+      ],
+      "options": "样本、范围标签、例外案例",
+      "judgement": "限定贴近结论，保留“本次实测”的范围"
+    },
+    {
+      "id": "opinion",
+      "label": "个人体验、情绪、判断",
+      "candidates": [
+        "person",
+        "label"
+      ],
+      "options": "真人、手势、停顿、短重点词",
+      "judgement": "表情和语气有作用时给人物足够画幅"
+    },
+    {
+      "id": "conclusion",
+      "label": "核心结论、金句",
+      "candidates": [
+        "label",
+        "quote"
+      ],
+      "options": "短大字、变色、下划线、引语",
+      "judgement": "突出当前重音，保留阅读时间"
+    },
+    {
+      "id": "tradeoff",
+      "label": "优缺点、取舍",
+      "candidates": [
+        "comparison",
+        "label"
+      ],
+      "options": "对齐双栏、收益与代价",
+      "judgement": "同一维度对应摆放，保留前提"
+    },
+    {
+      "id": "recommendation",
+      "label": "选型、适用人群",
+      "candidates": [
+        "branches",
+        "label"
+      ],
+      "options": "按任务分支、场景对应表",
+      "judgement": "用观众要完成的任务组织选择"
+    },
+    {
+      "id": "correction",
+      "label": "纠正误解",
+      "candidates": [
+        "comparison",
+        "status",
+        "media"
+      ],
+      "options": "同位替换、反例、真实结果",
+      "judgement": "观众应能看到具体纠正的点"
+    },
+    {
+      "id": "recap",
+      "label": "章节、总结、回扣",
+      "candidates": [
+        "label",
+        "steps",
+        "connection"
+      ],
+      "options": "章节标、原关系图回归",
+      "judgement": "复用既有对象建立承接"
+    },
+    {
+      "id": "resource",
+      "label": "资源、入口、行动引导",
+      "candidates": [
+        "media",
+        "label"
+      ],
+      "options": "真实入口、资源名称、短提示",
+      "judgement": "对应实际提供的资源和行动"
+    }
+  ]
+}

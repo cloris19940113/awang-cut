@@ -7,6 +7,7 @@ from bridge63 import routes,styles,lib
 from rough import stamp
 from run_project import command,validate_preview
 from fx import number,MEDIA,FULL,sound
+from action import KINDS,audit
 from finish import SPEED,GAIN_DB
 
 def prepare(job,out):
@@ -33,8 +34,15 @@ def prepare(job,out):
     duration=sum(c['out']-c['in'] for c in clips)
     if plan['captions'][-1]['end']>duration+.001:raise ValueError('字幕越界')
     from scene_rules import validate
-    validate(cfg,plan['captions'],duration)
+    decision=None
+    if 'scenes' not in cfg or cfg.get('auto_select'):
+        from semantic import compile_plan
+        decision=compile_plan(plan['captions'],cfg.get('hints'),job.parent)
+        cfg['scenes']=decision['scenes']
+    if cfg['scenes'] or decision is None:validate(cfg,plan['captions'],duration)
     out.mkdir()
+    if decision:write(out/"decisions.json",decision)
+    write(out/"visual-plan.json",audit(cfg["scenes"]))
     pr=dict(source='base.mp4',font=str(font),layers={'subs':'sub.srt'},starts={},fullscreen=[],locked=['subs'],duration=duration)
     native=dict(schema_version=1,name='original',canvas=dict(width=720,height=1280),fps=30,clips=[],captions=[{k:c[k] for k in ('start','end','text')} for c in plan['captions']],overlays=[])
     srt='\n'.join(f"{i}\n{stamp(c['start'])} --> {stamp(c['end'])}\n{c['text']}\n" for i,c in enumerate(plan['captions'],1))
@@ -64,7 +72,7 @@ def prepare(job,out):
         native['audio']=audio
     for i,s in enumerate(cfg['scenes']):
         kind=s['kind']
-        n=None if kind in routes else number(kind)
+        n=-1 if kind in KINDS else None if kind in routes else number(kind)
         key=routes[kind][0] if n is None else f'fx{n:02}'
         a,b=[round(s[k]*30)/30 for k in ('start','end')]
         name=f'{key}{i}'
@@ -80,11 +88,11 @@ def prepare(job,out):
             settings['labels']=labels
         file=name+'.mov'
         write(out/(name+'.json'),settings)
-        command('bridge63' if n is None else 'fx',out/(name+'.json'),out/file)
+        command('bridge63' if n in (None,-1) else 'fx',out/(name+'.json'),out/file)
         pr['layers'][name]=file
         pr['starts'][name]=a
         entry=dict(source=file,start=a,out=b-a)
-        if n in FULL or key in ('audit','direct','team'):
+        if n==-1 or n in FULL or key in ('audit','direct','team'):
             pr['fullscreen'].append(name)
             entry['fullscreen']=True
         native['overlays'].append(entry)
@@ -108,4 +116,7 @@ if __name__=='__main__':
     stat=sp.run(['ffmpeg','-i',str(movie),'-af','volumedetect','-vn','-f','null','-'],capture_output=True,text=True,check=True)
     peak=float(re.search(r'max_volume: ([-.0-9]+) dB',stat.stderr)[1])
     if not -90<peak<0:raise ValueError('峰值异常')
+    if (out/'decisions.json').is_file():
+        from semantic_review import capture
+        capture(out,SPEED)
     write(out/'report.json',dict(speed=SPEED,gain_db=GAIN_DB,peak_db=peak,duration=meta['duration'],sha256=digest(movie),visual_review='pending',editor_reopen='pending'))
